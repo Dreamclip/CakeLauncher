@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CakeLauncher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #1a120b, #0c0704);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            padding: 1.5rem;
+        }
+
+        /* основной контейнер для переключения страниц */
+        .app-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* карточка-страница (общая стилизация) */
+        .page-card {
+            max-width: 620px;
+            width: 100%;
+            background: rgba(30, 22, 18, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 4rem;
+            border: 1px solid rgba(255, 215, 170, 0.25);
+            box-shadow: 0 30px 45px -20px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255, 180, 100, 0.2);
+            padding: 2.2rem 2rem 2.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .cake-icon {
+            width: 70px;
+            height: 70px;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+            transition: transform 0.2s ease;
+        }
+        .cake-icon:hover {
+            transform: rotate(5deg) scale(1.02);
+        }
+
+        .title-wrapper h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE6C7, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .title-wrapper p {
+            font-size: 0.85rem;
+            color: #E2BC9B;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+        .beta-badge {
+            background: #FFB04220;
+            border: 1px solid #FFB04260;
+            border-radius: 100px;
+            padding: 0.25rem 0.9rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #FFCF8A;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .description {
+            background: rgba(0,0,0,0.35);
+            border-radius: 2rem;
+            padding: 1.2rem 1.5rem;
+            margin: 1.8rem 0;
+            border-left: 4px solid #FFB347;
+        }
+        .description p {
+            color: #F7E5D3;
+            line-height: 1.45;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.4rem 0;
+        }
+        .feature {
+            background: #2E221B;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #FFD9AE;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+        }
+        .feature svg {
+            width: 18px;
+            height: 18px;
+            stroke: #FFB347;
+            stroke-width: 1.7;
+            fill: none;
+        }
+
+        /* Блок бета-доступа */
+        .beta-access {
+            background: linear-gradient(135deg, #2A1C12, #1E130C);
+            border-radius: 2rem;
+            padding: 1.3rem 1.8rem;
+            margin: 1.8rem 0 1.5rem;
+            border: 1px solid #FFAE6A40;
+        }
+        .price-tag {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #FFD966;
+            letter-spacing: -1px;
+        }
+        .price small {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #E2BC9B;
+        }
+        .limited-note {
+            background: #FF914D20;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #FFBC7A;
+        }
+        .buy-button {
+            background: linear-gradient(95deg, #E67E22, #F39C12);
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            color: #2C1A0C;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 18px -6px #E67E2240;
+            margin-top: 1rem;
+        }
+        .buy-button svg {
+            width: 22px;
+            height: 22px;
+            stroke: #2C1A0C;
+            stroke-width: 1.8;
+            fill: none;
+        }
+        .buy-button:hover {
+            background: linear-gradient(95deg, #F39C12, #F1C40F);
+            transform: scale(0.98);
+            box-shadow: 0 5px 12px -4px #F39C1280;
+        }
+
+        /* Страница оплаты (форма) */
+        .payment-form {
+            margin-top: 0.5rem;
+        }
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #FFD9AE;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+        .input-group input {
+            width: 100%;
+            background: #221B15;
+            border: 1px solid #DEA76A60;
+            border-radius: 2rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            color: #FFF0E0;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #FFB347;
+            box-shadow: 0 0 0 2px #FFB34730;
+        }
+        .pay-now-btn {
+            background: linear-gradient(95deg, #2E7D32, #43A047);
+            border: none;
+            width: 100%;
+            padding: 0.9rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-radius: 3rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .pay-now-btn:hover {
+            background: linear-gradient(95deg, #1B5E20, #2E7D32);
+            transform: scale(0.98);
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .back-link a {
+            color: #FFBE76;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-bottom: 1px dashed #FFBE7660;
+        }
+        .back-link a:hover {
+            color: #FFD966;
+        }
+        .error-message {
+            background: #A1291E80;
+            border-left: 4px solid #FF6B4A;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #FFBFAB;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #B8865B;
+            border-top: 1px solid #3F2A1C;
+            padding-top: 1.3rem;
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 500px) {
+            .page-card { padding: 1.5rem; }
+            .price { font-size: 2rem; }
+            .title-wrapper h1 { font-size: 1.7rem; }
+            .cake-icon { width: 55px; height: 55px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- ГЛАВНАЯ СТРАНИЦА (LANDING) -->
+    <div id="mainPage" class="page-card">
+        <div class="logo-area">
+            <div class="cake-icon">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g filter="url(#shadowCake)">
+                        <rect x="25" y="68" width="70" height="26" rx="6" fill="#D4945A" stroke="#B46F3C" stroke-width="1.5"/>
+                        <path d="M27 68 L27 64 Q30 60 35 64 Q40 68 45 64 Q50 60 55 64 Q60 68 65 64 Q70 60 75 64 Q80 68 85 64 Q90 60 93 64 L93 68" fill="#FDE1B0" stroke="#E6B87A" stroke-width="1.2"/>
+                        <rect x="34" y="44" width="52" height="22" rx="6" fill="#E6A56E" stroke="#C68248" stroke-width="1.5"/>
+                        <path d="M36 44 L36 41 Q40 38 44 41 Q48 44 52 41 Q56 38 60 41 Q64 44 68 41 Q72 38 76 41 Q80 44 84 41 L84 44" fill="#FFF0CF" stroke="#EFCD96" stroke-width="1"/>
+                        <circle cx="30" cy="74" r="3" fill="#FFCD94" stroke="#D9944B" stroke-width="0.7"/>
+                        <circle cx="91" cy="80" r="3.5" fill="#FFCD94" stroke="#D9944B" stroke-width="0.7"/>
+                        <circle cx="85" cy="73" r="2.5" fill="#FDE3B3"/>
+                        <rect x="58" y="20" width="5" height="26" rx="2" fill="#F0A3B0" stroke="#C65B6E" stroke-width="1"/>
+                        <path d="M60.5 18 Q63 11 60.5 6 Q58 11 60.5 18Z" fill="#FF8C42" stroke="#FF5E00" stroke-width="0.8"/>
+                        <path d="M60.5 15 Q62 10.5 60.5 8 Q59 10.5 60.5 15Z" fill="#FFE484"/>
+                        <circle cx="48" cy="51" r="2" fill="#FFF5E0"/>
+                        <circle cx="74" cy="53" r="2.2" fill="#FFFFDD"/>
+                        <circle cx="42" cy="77" r="2" fill="#FFEAC5"/>
+                        <circle cx="79" cy="79" r="1.8" fill="#FFEED0"/>
+                    </g>
+                    <defs>
+                        <filter id="shadowCake" x="-5%" y="-5%" width="110%" height="115%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#3B2A1A" flood-opacity="0.5"/>
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
+            <div class="title-wrapper">
+                <h1>CakeLauncher</h1>
+                <p>сладкий старт в мире Minecraft</p>
+                <div class="beta-badge">🍰 БЕТА-ТЕСТИРОВАНИЕ</div>
+            </div>
+        </div>
+
+        <div class="description">
+            <p>✨ <strong>CakeLauncher</strong> — быстрый, стильный лаунчер для Minecraft с уникальной тортиковой темой. Оптимизация, поддержка модов 1.20+, <strong>FPS Meter</strong> и тортовая магия.</p>
+            <div class="feature-list">
+                <div class="feature">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H4v4M12 4v4M4 12h16v8H4z"/><path d="M8 20v-6h8v6"/></svg>
+                    <span>Ultra-оптимизация</span>
+                </div>
+                <div class="feature">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="currentColor" fill="none"/></svg>
+                    <span>Встроенный торт-скин</span>
+                </div>
+                <div class="feature">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M3 12h3l2-5 2 5 2-5 2 5 2-5 2 5h3"/><path d="M5 12v6h14v-6"/></svg>
+                    <span>FPS Meter + графики</span>
+                </div>
+                <div class="feature">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 9h6M9 15h6" stroke="currentColor" fill="none"/></svg>
+                    <span>Модпак «CakePack»</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="beta-access">
+            <div class="price-tag">
+                <div class="price">110 ₽ <small>за бета-ключ</small></div>
+                <div class="limited-note">⚡ ограниченный доступ • ранний вход</div>
+            </div>
+            <p style="color:#E9CFAC; font-size:0.85rem; margin-bottom: 0.8rem; font-weight: 500;">
+                🍥 Получи эксклюзивный бета-доступ ко всем функциям CakeLauncher до официального релиза. FPS Meter, тортовые эффекты и привилегии тестера.
+            </p>
+            <button class="buy-button" id="goToPaymentBtn">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+                Перейти к оплате (110₽)
+            </button>
+            <p style="font-size:0.7rem; margin-top: 0.9rem; color:#CB9E70; text-align:center;">
+                * Нажатие откроет страницу оплаты
+            </p>
+        </div>
+        <div class="footer-note">
+            CakeLauncher — неофициальный проект, вдохновлён Minecraft. Все права на игру принадлежат Mojang Studios.<br>
+            🧁 «Сладость с кодом, торт в каждом пикселе»
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА ОПЛАТЫ (ФОРМА) --> 
+    <div id="paymentPage" class="page-card hidden">
+        <div class="logo-area">
+            <div class="cake-icon" style="width: 55px; height: 55px;">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <use href="#cakeSvgPath" />
+                </svg>
+            </div>
+            <div class="title-wrapper">
+                <h1>Оплата доступа</h1>
+                <p>Бета-ключ CakeLauncher • 110 ₽</p>
+            </div>
+        </div>
+        <div class="beta-access" style="margin-top: 0;">
+            <div class="price-tag">
+                <div class="price">110 ₽ <small>к оплате</small></div>
+                <div class="limited-note">⚡ моментальный ключ</div>
+            </div>
+        </div>
+
+        <div class="payment-form">
+            <div class="input-group">
+                <label>📧 Электронная почта</label>
+                <input type="email" id="paymentEmail" placeholder="ваш@email.ru" value="test@cake.ru">
+            </div>
+            <div class="input-group">
+                <label>💳 Номер карты</label>
+                <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" value="4242 4242 4242 4242">
+            </div>
+            <div class="input-group" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div style="flex:1">
+                    <label>📅 ММ/ГГ</label>
+                    <input type="text" id="cardExpiry" placeholder="12/28" value="12/28">
+                </div>
+                <div style="flex:1">
+                    <label>🔒 CVV</label>
+                    <input type="text" id="cardCvv" placeholder="123" value="123">
+                </div>
+            </div>
+            <button class="pay-now-btn" id="submitPaymentBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 10h18M6 14h3M15 14h3M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="18" cy="18" r="2"/><circle cx="6" cy="18" r="2"/></svg>
+                Оплатить 110 ₽
+            </button>
+            <div id="paymentErrorContainer" class="hidden"></div>
+            <div class="back-link">
+                <a id="backToMainLink">← Вернуться к описанию лаунчера</a>
+            </div>
+        </div>
+        <div class="footer-note" style="margin-top: 1.5rem;">
+            Тестовый режим. После оплаты будет выдана ошибка (бета временно недоступна).
+        </div>
+    </div>
+</div>
+
+<script>
+    // Элементы страниц
+    const mainPage = document.getElementById('mainPage');
+    const paymentPage = document.getElementById('paymentPage');
+    const goToPaymentBtn = document.getElementById('goToPaymentBtn');
+    const backToMainLink = document.getElementById('backToMainLink');
+    const submitPaymentBtn = document.getElementById('submitPaymentBtn');
+    const errorContainer = document.getElementById('paymentErrorContainer');
+
+    // Функции переключения
+    function showMainPage() {
+        mainPage.classList.remove('hidden');
+        paymentPage.classList.add('hidden');
+        // очистить ошибки при возврате
+        if (errorContainer) {
+            errorContainer.innerHTML = '';
+            errorContainer.classList.add('hidden');
+        }
+    }
+
+    function showPaymentPage() {
+        mainPage.classList.add('hidden');
+        paymentPage.classList.remove('hidden');
+        // Скрыть прошлые ошибки при открытии
+        if (errorContainer) {
+            errorContainer.innerHTML = '';
+            errorContainer.classList.add('hidden');
+        }
+    }
+
+    // При клике "Перейти к оплате"
+    if (goToPaymentBtn) {
+        goToPaymentBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPaymentPage();
+        });
+    }
+
+    // Кнопка "Вернуться"
+    if (backToMainLink) {
+        backToMainLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showMainPage();
+        });
+    }
+
+    // Функция показа ошибки на странице оплаты (вместо тоста — ошибка оплаты)
+    function showPaymentError(errorText = "Ошибка при обработке платежа. Попробуйте позже.") {
+        if (errorContainer) {
+            errorContainer.classList.remove('hidden');
+            errorContainer.innerHTML = `
+                <div class="error-message">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A6F" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>❌ ${errorText}</span>
+                </div>
+            `;
+            // Плавный скролл к ошибке
+            errorContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+            alert(`Ошибка: ${errorText}`);
+        }
+    }
+
+    // Обработчик попытки оплаты — всегда выдаем ошибку (имитируем недоступность)
+    function handlePaymentAttempt(event) {
+        event.preventDefault();
+
+        // можно получить почту для "лога", но всё равно ошибка
+        const emailInput = document.getElementById('paymentEmail');
+        const email = emailInput ? emailInput.value : 'не указан';
+        console.log(`[CakeLauncher] Попытка оплаты 110₽ от ${email} → ОШИБКА (бета временно закрыта)`);
+
+        // Показываем сообщение об ошибке при оплате: "Ошибка при оплате. Бета-доступ временно приостановлен."
+        showPaymentError("Ошибка при оплате. Бета-доступ временно приостановлен. Следите за новостями CakeLauncher!");
+
+        // Дополнительно можно имитировать вибрацию (опционально)
+        if (navigator.vibrate) navigator.vibrate(100);
+        
+        // Небольшой эффект на кнопке оплаты
+        const btn = event.currentTarget;
+        const originalText = btn.innerHTML;
+        btn.style.transform = 'scale(0.97)';
+        setTimeout(() => { btn.style.transform = ''; }, 150);
+        // Не переключаем страницу, остаёмся на форме, чтобы пользователь видел ошибку.
+    }
+
+    if (submitPaymentBtn) {
+        submitPaymentBtn.addEventListener('click', handlePaymentAttempt);
+        // дополнительно защита от дублей через submit формы (если вдруг)
+        const paymentFormWrapper = document.querySelector('.payment-form');
+        if (paymentFormWrapper) {
+            paymentFormWrapper.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handlePaymentAttempt(e);
+            });
+        }
+    }
+
+    // Инициализация: показываем главную, прячем оплату.
+    showMainPage();
+
+    // легко переиспользуемая иконка (для валидности) SVG повторно не используется, но все ок.
+    // Добавим симпатичный эффект: при клике на тортик на любой странице можно выдать атмосферное сообщение, но без вмешательства в покупку.
+    const allCakeIcons = document.querySelectorAll('.cake-icon');
+    allCakeIcons.forEach(icon => {
+        icon.addEventListener('click', () => {
+            // просто развлечение, не ломает логику
+            const notification = document.createElement('div');
+            notification.textContent = '🍰 Торт-лаунчер ждет тебя!';
+            notification.style.position = 'fixed';
+            notification.style.bottom = '80px';
+            notification.style.left = '50%';
+            notification.style.transform = 'translateX(-50%)';
+            notification.style.backgroundColor = '#2C1E14';
+            notification.style.color = '#FFCD94';
+            notification.style.padding = '8px 20px';
+            notification.style.borderRadius = '40px';
+            notification.style.fontSize = '0.8rem';
+            notification.style.fontWeight = 'bold';
+            notification.style.zIndex = '999';
+            notification.style.backdropFilter = 'blur(8px)';
+            notification.style.border = '1px solid #FFB347';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 1800);
+        });
+    });
+</script>
+</body>
+</html>
